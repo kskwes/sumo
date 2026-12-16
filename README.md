@@ -1,5 +1,7 @@
 # 大相撲対戦ノート
 
+https://kskwes.github.io/sumo/
+
 Sumo-API.com のデータだけで作る、幕内の対戦表サイト（GitHub Pages 用の静的サイト）。
 
 - `index.html` / `assets/` … 画面。`style.css` が土台、`theme.css` が番付表のデザイン（色・文字・配置）。直したら index.html の `?v=` を上げる
