@@ -5,6 +5,11 @@ on:
     - cron: '40 9 * * *'
     - cron: '40 12 * * *'
   workflow_dispatch:
+    inputs:
+      all:
+        description: 終わった場所も全部取り直す（数分かかる）
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: update-data
@@ -16,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tools/fetch.mjs
+      - run: node tools/fetch.mjs ${{ inputs.all && '--all' || '' }}
       - run: node tools/check.mjs || echo "::warning::勝敗の数が合わない力士がいます（ログを確認）"
       - run: |
           git add data
