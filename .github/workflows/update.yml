@@ -1,0 +1,27 @@
+name: データ更新
+on:
+  schedule:
+    # UTC 表記。日本時間 18:40 と 21:40 に毎日実行（遅れることがある）
+    - cron: '40 9 * * *'
+    - cron: '40 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update-data
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/fetch.mjs
+      - run: node tools/check.mjs || echo "::warning::勝敗の数が合わない力士がいます（ログを確認）"
+      - run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "データ更新"
+          git push
