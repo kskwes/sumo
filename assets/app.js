@@ -195,13 +195,13 @@ async function hoshi(b) {
   const move = r => { const q = p?.byId[r.id]; if (!p) return ''; if (!q) return '<span class="up">入幕</span>'; const d = tier(q.rank) - tier(r.rank); return d > 0 ? `<span class="up">↑${d}</span>` : d < 0 ? `<span class="dn">↓${-d}</span>` : '－'; };
   const kado = r => r.rank[0] === 'O' && p?.byId[r.id]?.rank[0] === 'O' && p.byId[r.id].w < 8;
   const prize = { 'Shukun-sho': '殊勲賞', 'Kanto-sho': '敢闘賞', 'Gino-sho': '技能賞' };
-  const tags = r => [b.yusho === r.id && '優勝', kado(r) && 'カド番', ...b.sansho.filter(s => s[1] === r.id).map(s => prize[s[0]] || s[0])].filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+  const tags = r => [b.yusho === r.id && '優勝', kado(r) && 'カド番', ...b.sansho.filter(s => s[1] === r.id).map(s => prize[s[0]] || s[0])].filter(Boolean).map(t => `<span class="tag${t === 'カド番' ? ' kado' : ''}">${esc(t)}</span>`).join('');
   return `<div class="tools"><h2>${year(b.id)}${MON[b.id.slice(4)]}の星取表</h2>${seg('show', [['name', '相手も表示'], ['mark', '記号だけ']])}</div>
-    <div class="scroll"><table class="hoshi"><thead><tr><th>番付</th><th class="nm">力士</th><th>成績</th><th>先場所</th>${Array.from({ length: 15 }, (_, k) => `<th>${k + 1}</th>`).join('')}</tr></thead><tbody>
+    <div class="scroll"><table class="hoshi ${S.show}"><thead><tr><th>番付</th><th class="nm">力士</th><th>成績</th><th>先場所</th>${Array.from({ length: 15 }, (_, k) => `<th>${k + 1}</th>`).join('')}</tr></thead><tbody>
     ${b.rikishi.map(r => `<tr class="t${r.rank[0]}"><td>${rname(r.rank)}<small>${r.rank.endsWith('E') ? '東' : '西'} ${move(r)}</small></td><th class="nm" scope="row">${rlink(r.id, r.name)}${tags(r)}<small>${esc(heya(b, r.id))}</small></th><td class="${r.w > 7 ? 'kk' : r.l + r.a > 7 ? 'mk' : ''}">${r.w}-${r.l}-${r.a}</td><td>${p?.byId[r.id] ? (q => `${q.w}-${q.l}-${q.a}`)(p.byId[r.id]) : '－'}</td>${Array.from({ length: 15 }, (_, k) => {
       const m = r.days[k + 1]; if (!m) return `<td>${k < b.last ? '<small>休</small>' : ''}</td>`;
       const o = m[2] === r.id ? m[3] : m[2];
-      return `<td>${S.show === 'name' ? `<small>${esc(who(b, o).name)}</small>` : ''}${mk(mark(b, m, r.id))}</td>`; }).join('')}</tr>`).join('')}
+      return `<td><small class="op">${esc(who(b, o).name)}</small>${mk(mark(b, m, r.id))}</td>`; }).join('')}</tr>`).join('')}
     </tbody></table></div>${legend}`;
 }
 
